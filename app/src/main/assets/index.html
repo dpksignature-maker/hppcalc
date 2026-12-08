@@ -449,11 +449,10 @@ const EMPTY_OPS=()=>({daysWeek:6,cups:100,target:0,staff:[],costs:[]});
 const opsId=oid=>oid==='utama'?'main':oid;
 function fixOutlet(o){
  o.list=Array.isArray(o.list)?o.list:[];o.lib=Array.isArray(o.lib)?o.lib:[];
- if(!o.ops||!Array.isArray(o.ops.staff))o.ops=o.id==='utama'?OPS_SAMPLE():EMPTY_OPS();
+ if(!o.ops||!Array.isArray(o.ops.staff))o.ops=EMPTY_OPS();
  if(!Array.isArray(o.ops.costs))o.ops.costs=[];
  migrate(o);
- if(!o.list.length)o.list.push(newProd());
- if(!o.list.find(p=>p.id===o.cur))o.cur=o.list[0].id;
+ if(!o.list.find(p=>p.id===o.cur))o.cur=o.list[0]?o.list[0].id:null;
  return o;
 }
 /* ST menyimpan semua outlet; S selalu menunjuk ke outlet yang aktif */
@@ -463,7 +462,7 @@ try{
  if(r3){const d=JSON.parse(r3);if(Array.isArray(d.outlets)&&d.outlets.length)ST=d}
  else for(const k of OLDS){const raw=localStorage.getItem(k);if(raw){const d=JSON.parse(raw);if(Array.isArray(d.list)&&d.list.length){ST={outlets:[{id:'utama',name:'Outlet utama',list:d.list,lib:d.lib||[],ops:d.ops||null,cur:d.cur}],curO:'utama'}}break}}
 }catch(e){}
-if(!ST.outlets.length){const x=SAMPLES();ST={outlets:[{id:'utama',name:'Outlet utama',list:x.list,lib:x.lib,ops:OPS_SAMPLE(),cur:x.list[0].id}],curO:'utama'}}
+if(!ST.outlets.length)ST={outlets:[{id:'utama',name:'Outlet utama',list:[],lib:[],ops:EMPTY_OPS(),cur:null}],curO:'utama'};
 ST.outlets.forEach(fixOutlet);
 const O=()=>ST.outlets.find(o=>o.id===ST.curO)||ST.outlets[0];
 const S={get list(){return O().list},set list(v){O().list=v},get lib(){return O().lib},set lib(v){O().lib=v},get ops(){return O().ops},set ops(v){O().ops=v},get cur(){return O().cur},set cur(v){O().cur=v}};
@@ -503,7 +502,7 @@ function menuRender(){
   <span class="kv"><span>HPP / porsi</span><b class="num">${rp(c.hpp)}</b></span><span class="kv"><span>Laba kotor</span><b class="num">${rp(c.laba)}</b></span>
   <span class="kv"><span>Food cost ${pc(c.fc)}</span><span class="pill ${stc(c.mg)}">Margin ${pc(c.mg)}</span></span></button>`};
  $('menuGrid').innerHTML=cats.map(ct=>`<h3 class="mcat">${esc(ct)}</h3><div class="mgrid">${l.filter(p=>p.cat===ct).map(card).join('')}</div>`).join('')+(q?(l.length?'':'<p class="note">Tidak ada menu yang cocok.</p>'):'<div class="mgrid"><button class="mcard new" data-act="new">+ Menu baru</button></div>');
- $('menuSum').textContent=`${S.list.length} menu di ${O().name||'outlet ini'} · rata-rata food cost ${pc(sp?sh/sp*100:NaN)}`;
+ $('menuSum').textContent=S.list.length?`${S.list.length} menu di ${O().name||'outlet ini'} · rata-rata food cost ${pc(sp?sh/sp*100:NaN)}`:'Belum ada menu. Isi Daftar bahan dulu, lalu buat menu pertama Anda dengan tombol + Menu baru.';
  // outlet
  $('outList').innerHTML=ST.outlets.map(o=>{const oc=opsCalc(o.ops);const on=o.id===O().id;return `<div class="ocard ${on?'on':''}" data-oid="${esc(o.id)}">
   ${on?'<span class="act">Aktif</span>':''}
@@ -656,6 +655,7 @@ function opsResult(){
  $('tgtHint').textContent=ms.length?`Dihitung dari rata-rata ${ms.length} menu: harga jual ${rp(ap)}, biaya bahan + kemasan ${rp(av)} per porsi (margin kontribusi ${pc(cmr*100)}). Per minggu = per bulan ÷ 4,33; per hari = per bulan ÷ ${Math.round(d)} hari buka.`:'';
 }
 function setView(v,noHash){
+ if(v==='calc'&&!S.list.length)v='menu';
  view=v;document.body.dataset.view=v;
  $('calcView').hidden=v!=='calc';$('libView').hidden=v!=='lib';$('opsView').hidden=v!=='ops';$('menuView').hidden=v!=='menu';$('dataView').hidden=v!=='data';tabs();
  document.querySelectorAll('.views button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-selected',b.dataset.view===v)});
@@ -761,8 +761,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Yakin hapus?';setTimeout(()=>{b.dataset.sure='';b.textContent='Hapus menu'},3000);return}
   b.dataset.sure='';b.textContent='Hapus menu';
   const id=p.id;S.list=S.list.filter(x=>x.id!==id);
-  if(!S.list.length){const n=newProd();S.list.push(n);persist('p',n)}
-  S.cur=S.list[0].id;full();persist();remove('p',id);
+  S.cur=S.list[0]?S.list[0].id:null;persist();remove('p',id);setView('menu');
  }
  if(a==='copy'){
   const c=calc(p);
