@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +19,20 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
+      - name: Siapkan file APK
+        run: |
+          VN=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          VC=$(grep -oP "versionCode \K[0-9]+" app/build.gradle)
+          cp app/build/outputs/apk/debug/app-debug.apk "HPPCalc-v${VN}-build${VC}.apk"
+          echo "APK_FILE=HPPCalc-v${VN}-build${VC}.apk" >> $GITHUB_ENV
+          echo "REL_TAG=v${VN}-build${VC}" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
         with:
           name: HPPCalc-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.APK_FILE }}
+      - name: Terbitkan di Releases (unduh langsung .apk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$REL_TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$REL_TAG" "$APK_FILE" --title "HPPCalc ${REL_TAG}" --notes "APK HPPCalc seri ${REL_TAG}. Unduh file .apk di bawah lalu pasang di Android (timpa versi lama)." --latest
