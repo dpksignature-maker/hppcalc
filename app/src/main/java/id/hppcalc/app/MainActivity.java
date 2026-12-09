@@ -106,8 +106,10 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // Halaman yang menangani: kembali ke Menu, atau memutar animasi tutup lalu keluar.
+        web.evaluateJavascript("(window.hppBack?hppBack():false)", value -> {
+            if (!"true".equals(value)) finish();
+        });
     }
 
     private static String mime(String n) {
@@ -120,6 +122,21 @@ public class MainActivity extends Activity {
 
     /** Dipanggil dari halaman (tombol ekspor) untuk menyimpan file ke folder Download. */
     private class Bridge {
+        @JavascriptInterface
+        public String getVersion() {
+            try {
+                android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                return pi.versionName + "|" + pi.getLongVersionCode() + "|" + getPackageName();
+            } catch (Exception e) {
+                return "?|?|" + getPackageName();
+            }
+        }
+
+        @JavascriptInterface
+        public void exit() {
+            runOnUiThread(() -> finishAndRemoveTask());
+        }
+
         @JavascriptInterface
         public boolean saveFile(String name, String base64) {
             try {

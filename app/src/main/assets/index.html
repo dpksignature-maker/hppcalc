@@ -30,8 +30,81 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffc247 0%,#ff8a2a 55%,#ff4f12 100%);color:#fff;font-family:Archivo,system-ui,sans-serif;transition:opacity .5s ease,transform .5s ease;overflow:hidden}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .spglow{position:absolute;width:130vw;height:130vw;left:50%;top:42%;margin:-65vw 0 0 -65vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 62%);animation:spGlow 2.4s ease-out both}
+#splash .spm{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:-6vh}
+#spIcon{width:min(46vw,200px);height:min(46vw,200px);border-radius:24%;filter:drop-shadow(0 18px 28px rgba(120,30,0,.4));animation:spPop .9s cubic-bezier(.2,1.4,.4,1) both}
+#spIcon .ik{animation:spKey .35s ease-out var(--d) both;transform-box:fill-box;transform-origin:center}
+#spIcon .it{animation:spTxt .5s ease-out .55s both}
+#splash .spwm{font-weight:800;font-size:clamp(34px,10vw,52px);letter-spacing:-.02em;line-height:1;text-shadow:0 4px 0 rgba(150,50,0,.25);animation:spUp .6s ease-out .8s both}
+#splash .spwm b{color:#3a2214;text-shadow:none}
+#splash .sptg{font-weight:600;font-size:clamp(15px,4.2vw,19px);opacity:.95;animation:spUp .6s ease-out 1.1s both;text-align:center;padding:0 24px}
+#splash .spby{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;animation:spUp .6s ease-out .3s both}
+#splash .spby .sppl{display:flex;align-items:center;gap:12px;background:#fff;color:#8a6f5f;border-radius:99px;padding:8px 22px 8px 20px;font-weight:600;font-size:15px;box-shadow:0 8px 22px rgba(120,30,0,.25)}
+#splash .spby img{height:38px;width:auto;display:block}
+#splash .spby .spsr{font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.95}
+#splash.closing .spglow{animation:spGlow 1.6s ease-out both}
+#splash.closing #spIcon{animation:spBye 1.5s ease-in-out .15s both}
+#splash.closing .spwm,#splash.closing .sptg{animation:spUp .5s ease-out .1s both}
+#splash.closing .spby{animation:spUp .4s ease-out 0s both}
+#splash.closing #spIcon .ik,#splash.closing #spIcon .it{animation:none}
+#splash.show{animation:spFade .35s ease-out both}
+@keyframes spFade{from{opacity:0}}
+@keyframes spGlow{from{opacity:0;transform:scale(.4)}}
+@keyframes spPop{from{opacity:0;transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.08) rotate(4deg)}}
+@keyframes spKey{from{opacity:0;transform:scale(.2)}70%{transform:scale(1.25)}}
+@keyframes spTxt{from{opacity:0}}
+@keyframes spUp{from{opacity:0;transform:translateY(22px)}}
+@keyframes spBye{0%{opacity:0;transform:scale(.7)}30%{opacity:1;transform:scale(1.05)}60%{transform:scale(1) rotate(0)}100%{transform:scale(.05) rotate(25deg);opacity:0}}
+.setcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:16px;box-shadow:0 8px 24px rgba(255,106,31,.08)}
+.setcard h3{margin:0 0 10px}
+.setabt{display:flex;align-items:center;gap:16px}.setabt img.ic{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 20px rgba(255,106,31,.3)}
+.setabt b{font-size:24px;display:block}
+.setkv{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:0}
+.setkv div{padding:11px 0;border-top:1px solid var(--line)}.setkv div:nth-child(odd){color:var(--mut);font-weight:600}.setkv div:nth-child(even){font-weight:700;text-align:right}
+.setsw{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.setsw input{width:48px;height:28px;accent-color:var(--acc)}
+.dpkf{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0 6px;color:var(--mut);font-weight:600}.dpkf img{height:44px;width:auto}
+</style>
 </head>
 <body>
+<div id="splash" role="img" aria-label="HPPCalc by DPK.Tech">
+ <div class="spglow"></div>
+ <div class="spm"><svg id="spIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" ><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC247"/><stop offset=".55" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FF4F12"/></linearGradient></defs><rect  rx="27" fill="url(#bg)"/><g transform="rotate(-8 54 54)"><path d="M38,25 L70,25 A9,9 0 0 1 79,34 L79,78 A9,9 0 0 1 70,87 L38,87 A9,9 0 0 1 29,78 L29,34 A9,9 0 0 1 38,25 Z" fill="#C23E00" opacity="0.35"/><path d="M38,22 L70,22 A9,9 0 0 1 79,31 L79,75 A9,9 0 0 1 70,84 L38,84 A9,9 0 0 1 29,75 L29,31 A9,9 0 0 1 38,22 Z" fill="#FFFFFF" opacity="1"/><path d="M37,26 L71,26 A4,4 0 0 1 75,30 L75,40 A4,4 0 0 1 71,44 L37,44 A4,4 0 0 1 33,40 L33,30 A4,4 0 0 1 37,26 Z" fill="#3A2214" opacity="1"/><path class="it" style="--d:0.81s" d="M40.10 37.62V35.63H38.25V37.62H36.56V32.38H38.25V34.29H40.10V32.38H41.79V37.62ZM47.53 34.10V34.20Q47.53 34.69 47.32 35.08Q47.11 35.48 46.73 35.71Q46.35 35.93 45.86 35.93H44.60V37.62H42.91V32.38H45.86Q46.35 32.38 46.73 32.60Q47.11 32.83 47.32 33.22Q47.53 33.61 47.53 34.10ZM44.60 34.70H45.29Q45.56 34.70 45.69 34.57Q45.83 34.43 45.83 34.19V34.13Q45.83 33.89 45.69 33.75Q45.56 33.62 45.29 33.62H44.60ZM53.04 34.10V34.20Q53.04 34.69 52.83 35.08Q52.61 35.48 52.23 35.71Q51.85 35.93 51.36 35.93H50.10V37.62H48.42V32.38H51.36Q51.85 32.38 52.23 32.60Q52.61 32.83 52.83 33.22Q53.04 33.61 53.04 34.10ZM50.10 34.70H50.80Q51.06 34.70 51.20 34.57Q51.33 34.43 51.33 34.19V34.13Q51.33 33.89 51.20 33.75Q51.06 33.62 50.80 33.62H50.10ZM58.95 34.53H57.34Q57.34 34.08 57.10 33.81Q56.86 33.54 56.42 33.54Q55.91 33.54 55.67 33.86Q55.43 34.18 55.43 34.76V35.24Q55.43 35.81 55.67 36.13Q55.91 36.46 56.40 36.46Q56.89 36.46 57.14 36.20Q57.39 35.95 57.39 35.50H58.95Q58.95 36.57 58.29 37.14Q57.63 37.71 56.42 37.71Q55.08 37.71 54.39 37.03Q53.70 36.34 53.70 35.00Q53.70 33.66 54.39 32.97Q55.08 32.29 56.42 32.29Q57.59 32.29 58.27 32.87Q58.95 33.45 58.95 34.53ZM63.82 34.82V36.39Q63.82 36.52 63.88 36.60Q63.94 36.68 64.06 36.68H64.34V37.56Q64.32 37.58 64.22 37.61Q64.12 37.65 63.95 37.68Q63.77 37.71 63.55 37.71Q63.10 37.71 62.82 37.58Q62.53 37.45 62.42 37.21Q62.13 37.44 61.78 37.58Q61.42 37.71 60.94 37.71Q59.52 37.71 59.52 36.59Q59.52 36.00 59.84 35.69Q60.15 35.38 60.75 35.27Q61.34 35.15 62.30 35.15V34.95Q62.30 34.72 62.14 34.60Q61.97 34.47 61.72 34.47Q61.48 34.47 61.31 34.56Q61.14 34.64 61.14 34.82V34.86H59.64Q59.63 34.82 59.63 34.75Q59.63 34.18 60.18 33.84Q60.72 33.51 61.74 33.51Q62.66 33.51 63.24 33.81Q63.82 34.12 63.82 34.82ZM61.04 36.39Q61.04 36.77 61.56 36.77Q61.85 36.77 62.08 36.61Q62.30 36.45 62.30 36.21V35.87Q61.65 35.87 61.35 36.01Q61.04 36.15 61.04 36.39ZM64.89 37.62V32.10H66.40V37.62ZM71.67 35.22H70.20Q70.20 34.53 69.45 34.53Q68.71 34.53 68.71 35.40V35.83Q68.71 36.68 69.48 36.68Q70.26 36.68 70.26 35.98H71.67Q71.67 36.86 71.06 37.29Q70.44 37.71 69.45 37.71Q68.39 37.71 67.79 37.18Q67.19 36.65 67.19 35.61Q67.19 34.57 67.79 34.04Q68.39 33.51 69.45 33.51Q70.44 33.51 71.06 33.93Q71.67 34.35 71.67 35.22Z" fill="#FFB03B" opacity="1"/><path class="ik" style="--d:0.90s" d="M36.5,49 L41.5,49 A2.5,2.5 0 0 1 44,51.5 L44,54.0 A2.5,2.5 0 0 1 41.5,56.5 L36.5,56.5 A2.5,2.5 0 0 1 34,54.0 L34,51.5 A2.5,2.5 0 0 1 36.5,49 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:0.99s" d="M48.5,49 L53.5,49 A2.5,2.5 0 0 1 56,51.5 L56,54.0 A2.5,2.5 0 0 1 53.5,56.5 L48.5,56.5 A2.5,2.5 0 0 1 46,54.0 L46,51.5 A2.5,2.5 0 0 1 48.5,49 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:1.08s" d="M36.5,60 L41.5,60 A2.5,2.5 0 0 1 44,62.5 L44,65.0 A2.5,2.5 0 0 1 41.5,67.5 L36.5,67.5 A2.5,2.5 0 0 1 34,65.0 L34,62.5 A2.5,2.5 0 0 1 36.5,60 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:1.17s" d="M48.5,60 L53.5,60 A2.5,2.5 0 0 1 56,62.5 L56,65.0 A2.5,2.5 0 0 1 53.5,67.5 L48.5,67.5 A2.5,2.5 0 0 1 46,65.0 L46,62.5 A2.5,2.5 0 0 1 48.5,60 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:1.26s" d="M36.5,71 L41.5,71 A2.5,2.5 0 0 1 44,73.5 L44,76.0 A2.5,2.5 0 0 1 41.5,78.5 L36.5,78.5 A2.5,2.5 0 0 1 34,76.0 L34,73.5 A2.5,2.5 0 0 1 36.5,71 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:1.35s" d="M48.5,71 L53.5,71 A2.5,2.5 0 0 1 56,73.5 L56,76.0 A2.5,2.5 0 0 1 53.5,78.5 L48.5,78.5 A2.5,2.5 0 0 1 46,76.0 L46,73.5 A2.5,2.5 0 0 1 48.5,71 Z" fill="#FFD9B5" opacity="1"/><path class="ik" style="--d:1.44s" d="M60.5,49 L65.5,49 A2.5,2.5 0 0 1 68,51.5 L68,54.0 A2.5,2.5 0 0 1 65.5,56.5 L60.5,56.5 A2.5,2.5 0 0 1 58,54.0 L58,51.5 A2.5,2.5 0 0 1 60.5,49 Z" fill="#FFB03B" opacity="1"/><path class="ik" style="--d:1.53s" d="M60.5,60 L65.5,60 A2.5,2.5 0 0 1 68,62.5 L68,76.0 A2.5,2.5 0 0 1 65.5,78.5 L60.5,78.5 A2.5,2.5 0 0 1 58,76.0 L58,62.5 A2.5,2.5 0 0 1 60.5,60 Z" fill="#FF5A12" opacity="1"/><path class="ik" style="--d:1.62s" d="M61,65.5 L65,65.5 A1,1 0 0 1 66,66.5 L66,66.5 A1,1 0 0 1 65,67.5 L61,67.5 A1,1 0 0 1 60,66.5 L60,66.5 A1,1 0 0 1 61,65.5 Z" fill="#FFFFFF" opacity="1"/><path class="ik" style="--d:1.71s" d="M61,70.5 L65,70.5 A1,1 0 0 1 66,71.5 L66,71.5 A1,1 0 0 1 65,72.5 L61,72.5 A1,1 0 0 1 60,71.5 L60,71.5 A1,1 0 0 1 61,70.5 Z" fill="#FFFFFF" opacity="1"/></g></svg>
+  <div class="spwm" id="spWm">HPP<b>Calc</b></div>
+  <div class="sptg" id="spTg">Hitung HPP, tentukan harga, untung jadi jelas.</div>
+ </div>
+ <div class="spby"><div class="sppl"><span>by</span><img src="dpk.png" alt="DPK.Tech"></div><div class="spsr" id="spSr"></div></div>
+</div>
+<script>
+(function(){
+ var WEBV='1.1.0',N=null;
+ try{if(window.HPPAndroid&&HPPAndroid.getVersion){var a=String(HPPAndroid.getVersion()).split('|');N={name:a[0],code:a[1],pkg:a[2]}}}catch(e){}
+ window.APPINFO={native:!!N,name:N?N.name:WEBV,code:N?N.code:'-',pkg:N?N.pkg:'id.hppcalc.app'};
+ window.APPSERI=function(){return APPINFO.native?'Seri APK v'+APPINFO.name+' (build '+APPINFO.code+')':'Versi web v'+APPINFO.name};
+ var animOn=function(){try{return localStorage.getItem('hppcalc.anim')!=='0'}catch(e){return true}};
+ window.animOn=animOn;
+ var sp=document.getElementById('splash');document.getElementById('spSr').textContent=APPSERI();
+ var t0=Date.now(),busy=false;
+ function hideOpen(){var w=Math.max(0,2700-(Date.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.style.display='none';sp.classList.remove('out');busy=false},520)},w)}
+ if(!animOn()){sp.style.display='none'}else{busy=true;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideOpen);else hideOpen()}
+ window.playOpen=function(){if(busy)return;busy=true;t0=Date.now();var n=sp.cloneNode(true);sp.parentNode.replaceChild(n,sp);sp=n;sp.style.display='flex';sp.classList.remove('out','closing');hideOpen()};
+ window.hppClose=function(){
+  if(busy)return;
+  var done=function(){try{HPPAndroid.exit()}catch(e){}};
+  if(!animOn()||!APPINFO.native){done();return}
+  busy=true;var n=sp.cloneNode(true);sp.parentNode.replaceChild(n,sp);sp=n;
+  sp.classList.remove('out');sp.classList.add('closing');sp.style.display='flex';
+  document.getElementById('spTg').textContent='Terima kasih, sampai jumpa!';
+  setTimeout(done,1900);
+ };
+ window.hppBack=function(){if(busy)return true;if(window.hppView&&hppView()!=='menu'&&typeof setView==='function'){setView('menu');return true}hppClose();return true};
+})();
+</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pen" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol></svg>
 
 <style>
@@ -57,7 +130,7 @@ body:not([data-view=calc]) .mbar{display:none!important}
   <div class="brand">
    <h1>HPP<b>Calc</b></h1>
    <p>Hitung harga pokok tiap menu kafe dari resep, kemasan dan overhead, lalu dapatkan saran harga jual.</p>
-   <div class="views" role="tablist"><button data-view="menu" role="tab">Menu<span id="menuN">0</span></button><button data-view="calc" role="tab">Hitung HPP</button><button data-view="lib" role="tab">Daftar bahan<span id="libN">0</span></button><button data-view="ops" role="tab">Biaya & target</button><button data-view="data" role="tab">Ekspor/Impor</button></div>
+   <div class="views" role="tablist"><button data-view="menu" role="tab">Menu<span id="menuN">0</span></button><button data-view="calc" role="tab">Hitung HPP</button><button data-view="lib" role="tab">Daftar bahan<span id="libN">0</span></button><button data-view="ops" role="tab">Biaya & target</button><button data-view="data" role="tab">Ekspor/Impor</button><button data-view="set" role="tab">⚙ Pengaturan</button></div>
   </div>
   <div class="obar"><label for="outSel">Outlet</label><select id="outSel"></select><button data-act="outManage"><svg class="ic" aria-hidden="true"><use href="#pen"/></svg>Edit outlet</button></div>
  </div>
@@ -347,6 +420,16 @@ input.nm:hover{border-bottom-color:var(--acc2)}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
 #salesT tbody tr{cursor:default}
 </style>
+<section id="setView" class="band" hidden><div class="wrap">
+ <div class="libhead"><div><h2>Pengaturan</h2><p>Informasi aplikasi dan preferensi tampilan.</p></div></div>
+ <div class="setcard"><div class="setabt"><img class="ic" id="setIc" alt="HPPCalc"><div><b>HPPCalc</b><span style="color:var(--mut);font-weight:600">Kalkulator HPP untuk kafe</span></div></div></div>
+ <div class="setcard"><h3>Seri APK</h3><div class="setkv" id="setKv"></div></div>
+ <div class="setcard"><h3>Tampilan</h3>
+  <label class="setsw"><span><b>Animasi buka &amp; tutup</b><br><span style="color:var(--mut);font-size:14px">Tampilkan animasi logo saat aplikasi dibuka dan ditutup.</span></span><input type="checkbox" id="setAnim"></label>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button id="setPlay">▶ Putar animasi pembuka</button><button id="setExit" hidden>Keluar dari aplikasi</button></div>
+ </div>
+ <div class="dpkf"><span>Dibuat oleh</span><img src="dpk.png" alt="DPK.Tech"><span id="setSeri2"></span></div>
+</div></section>
 <section id="dataView" class="band" hidden><div class="wrap">
  <div class="libhead"><div><h2>Ekspor & impor <span class="ochip oname"></span></h2><p>Pindahkan data HPPCalc ke aplikasi kasir seperti Ngasir dan sebaliknya lewat file Excel (.xlsx) atau CSV, serta buat cadangan seluruh data.</p></div></div>
 
@@ -457,6 +540,7 @@ function fixOutlet(o){
 }
 /* ST menyimpan semua outlet; S selalu menunjuk ke outlet yang aktif */
 let ST={outlets:[],curO:'utama'},view='menu',backTo=null;
+window.hppView=()=>view;
 try{
  const r3=localStorage.getItem(KEY);
  if(r3){const d=JSON.parse(r3);if(Array.isArray(d.outlets)&&d.outlets.length)ST=d}
@@ -657,13 +741,13 @@ function opsResult(){
 function setView(v,noHash){
  if(v==='calc'&&!S.list.length)v='menu';
  view=v;document.body.dataset.view=v;
- $('calcView').hidden=v!=='calc';$('libView').hidden=v!=='lib';$('opsView').hidden=v!=='ops';$('menuView').hidden=v!=='menu';$('dataView').hidden=v!=='data';tabs();
+ $('calcView').hidden=v!=='calc';$('libView').hidden=v!=='lib';$('opsView').hidden=v!=='ops';$('menuView').hidden=v!=='menu';$('dataView').hidden=v!=='data';$('setView').hidden=v!=='set';tabs();
  document.querySelectorAll('.views button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-selected',b.dataset.view===v)});
- if(v==='lib')libRender();else if(v==='ops'){backTo=null;opsRender()}else if(v==='menu'){backTo=null;menuRender()}else if(v==='data'){backTo=null;dataRender()}else{backTo=null;full()}
+ if(v==='lib')libRender();else if(v==='ops'){backTo=null;opsRender()}else if(v==='menu'){backTo=null;menuRender()}else if(v==='data'){backTo=null;dataRender()}else if(v==='set'){backTo=null;setRender()}else{backTo=null;full()}
  window.scrollTo(0,0);
- if(!noHash){const h={lib:'#bahan',ops:'#biaya',calc:'#hitung',menu:'#menu',data:'#data'}[v];if(location.hash!==h)history.replaceState(null,'',h)}
+ if(!noHash){const h={lib:'#bahan',ops:'#biaya',calc:'#hitung',menu:'#menu',data:'#data',set:'#pengaturan'}[v];if(location.hash!==h)history.replaceState(null,'',h)}
 }
-function rerender(){view==='lib'?libRender():view==='ops'?opsRender():view==='menu'?menuRender():view==='data'?dataRender():full()}
+function rerender(){view==='lib'?libRender():view==='ops'?opsRender():view==='menu'?menuRender():view==='data'?dataRender():view==='set'?setRender():full()}
 function switchOutlet(id){ST.curO=id;backTo=null;persist();rerender()}
 function copyOutlet(src,name){
  const map={},o={id:uid(),name,list:[],lib:[],ops:clone(src.ops)};
@@ -769,7 +853,7 @@ document.addEventListener('click',e=>{
   navigator.clipboard.writeText(txt).then(()=>{b.textContent='Tersalin ✓';setTimeout(()=>b.textContent='Salin rincian',1800)}).catch(()=>{b.textContent='Gagal menyalin'});
  }
 });
-const H2V=()=>({'#bahan':'lib','#biaya':'ops','#hitung':'calc','#data':'data'})[location.hash]||'menu';
+const H2V=()=>({'#bahan':'lib','#biaya':'ops','#hitung':'calc','#data':'data','#pengaturan':'set'})[location.hash]||'menu';
 window.addEventListener('hashchange',()=>{const v=H2V();if(v!==view)setView(v,true)});
 
 setView(H2V(),true);msg('Tersimpan di perangkat ini');
@@ -948,6 +1032,20 @@ function dataRender(){tabs();if(sales)salesRender()}
  }catch(e){db=null;msg('Tersimpan di perangkat ini')}
 })();
 }
+</script>
+<script>
+function setRender(){
+ var I=window.APPINFO||{};
+ var rows=[['Seri APK',I.native?'v'+I.name+' (build '+I.code+')':'Web v'+I.name],['Versi',I.name],['Nomor build',I.code],['ID paket',I.pkg],['Platform',I.native?'Aplikasi Android':'Browser web'],['Pengembang','DPK.Tech']];
+ document.getElementById('setKv').innerHTML=rows.map(function(r){return '<div>'+r[0]+'</div><div>'+r[1]+'</div>'}).join('');
+ document.getElementById('setSeri2').textContent=APPSERI();
+ var ic=document.getElementById('setIc');
+ if(!ic.src){try{var sv=document.getElementById('spIcon').cloneNode(true);sv.removeAttribute('id');sv.setAttribute('width','108');sv.setAttribute('height','108');ic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv))}catch(e){}}
+ var c=document.getElementById('setAnim');c.checked=animOn();
+ document.getElementById('setExit').hidden=!I.native;
+}
+document.addEventListener('change',function(e){if(e.target.id==='setAnim'){try{localStorage.setItem('hppcalc.anim',e.target.checked?'1':'0')}catch(_){}}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;if(b.id==='setPlay'){try{localStorage.setItem('hppcalc.anim','1')}catch(_){}document.getElementById('setAnim').checked=true;playOpen()}if(b.id==='setExit')hppClose()});
 </script>
 </body>
 </html>
